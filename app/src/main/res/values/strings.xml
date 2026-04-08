@@ -1,3 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Pace Counter</string>
+    <string name="about">About</string>
+    <string name="back">Back</string>
+    <string name="share">Share</string>
+    <string name="pace_calculator_title">Pace Calculator</string>
+    <string name="jarak_label">Distance (km)</string>
+    <string name="waktu_label">Time</string>
+    <string name="menit">Minutes</string>
+    <string name="detik">Seconds</string>
+    <string name="pace_mode_label">Pace Mode</string>
+    <string name="mode_easy">Easy / Recovery</string>
+    <string name="mode_moderate">Moderate / Training</string>
+    <string name="mode_fast">Fast / Race</string>
+    <string name="hitung_pace">Calculate Pace</string>
+    <string name="hasil_pace">YOUR PACE</string>
+    <string name="share_template">My running pace: %1$s min/km\n Mode: %2$s</string>
+    <string name="error_jarak">Please enter a valid distance (> 0 km)</string>
+    <string name="error_waktu_kosong">Please enter time (minutes or seconds)</string>
+    <string name="error_waktu_positif">Time must be greater than 0</string>
+    <string name="about_title">About</string>
+    <string name="about_description">Pace Counter is a running pace calculator app designed to help runners calculate their running pace easily.</string>
+    <string name="developer">Developer</string>
+    <string name="developer_name">Rizki Damar Arum</string>
+    <string name="nim">NIM: 607062400002</string>
+    <string name="runner_illustration">Runner illustration</string>
 </resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Penghitung Pace</string>
+    <string name="about">Tentang</string>
+    <string name="back">Kembali</string>
+    <string name="share">Bagikan</string>
+    <string name="pace_calculator_title">Kalkulator Pace</string>
+    <string name="jarak_label">Jarak (km)</string>
+    <string name="waktu_label">Waktu</string>
+    <string name="menit">Menit</string>
+    <string name="detik">Detik</string>
+    <string name="pace_mode_label">Mode Pace</string>
+    <string name="mode_easy">Santai / Pemulihan</string>
+    <string name="mode_moderate">Sedang / Latihan</string>
+    <string name="mode_fast">Cepat / Balapan</string>
+    <string name="hitung_pace">Hitung Pace</string>
+    <string name="hasil_pace">PACE KAMU</string>
+    <string name="share_template">Pace lariku: %1$s min/km\n Mode: %2$s</string>
+    <string name="error_jarak">Masukkan jarak yang valid (> 0 km)</string>
+    <string name="error_waktu_kosong">Masukkan waktu (menit atau detik)</string>
+    <string name="error_waktu_positif">Waktu harus lebih dari 0</string>
+    <string name="about_title">Tentang</string>
+    <string name="about_description">Pace Counter adalah aplikasi kalkulator pace lari yang dirancang untuk membantu pelari menghitung pace lari dengan mudah.</string>
+    <string name="developer">Pengembang</string>
+    <string name="developer_name">Rizki Damar Arum</string>
+    <string name="nim">NIM: 607062400002</string>
+    <string name="runner_illustration">Ilustrasi pelari</string>
+</resources>
