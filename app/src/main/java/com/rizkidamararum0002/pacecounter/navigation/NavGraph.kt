@@ -29,6 +29,9 @@ fun SetupNavGraph(
         composable(route = Screen.History.route) {
             HistoryScreen(navController = navController)
         }
+        composable(route = Screen.RecycleBin.route) {
+            RecycleBinScreen(navController = navController)
+        }
         composable(
             route = "${Screen.EditHistory.route}?$HISTORY_ID={$HISTORY_ID}",
             arguments = listOf(

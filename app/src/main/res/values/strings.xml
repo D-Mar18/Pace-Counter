@@ -5,14 +5,17 @@
     <string name="back">Back</string>
     <string name="share">Share</string>
     <string name="pace_calculator_title">Pace Calculator</string>
+
     <string name="jarak_label">Distance (km)</string>
     <string name="waktu_label">Time</string>
     <string name="menit">Minutes</string>
     <string name="detik">Seconds</string>
     <string name="pace_mode_label">Pace Mode</string>
+
     <string name="mode_easy">Easy / Recovery</string>
     <string name="mode_moderate">Moderate / Training</string>
     <string name="mode_fast">Fast / Race</string>
+
     <string name="hitung_pace">Calculate Pace</string>
     <string name="hasil_pace">YOUR PACE</string>
     <string name="share_template">My running pace: %1$s min/km\n Mode: %2$s</string>
@@ -25,4 +28,27 @@
     <string name="developer_name">Rizki Damar Arum</string>
     <string name="nim">NIM: 607062400002</string>
     <string name="runner_illustration">Runner illustration</string>
+    <string name="history">History</string>
+    <string name="save">Save</string>
+    <string name="saved_to_history">Saved to history!</string>
+    <string name="rating">Rating</string>
+    <string name="compatible">Compatible</string>
+    <string name="free">Free</string>
+    <string name="features_title">Features</string>
+    <string name="feature_1">Calculate pace from distance and time</string>
+    <string name="feature_2">Multiple pace modes (Easy, Moderate, Fast)</string>
+    <string name="feature_3">Share results to other apps</string>
+    <string name="feature_4">Multi-language support</string>
+    <string name="feature_5">Save calculation to history</string>
+    <string name="feature_6">View and edit history in list/grid</string>
+    <string name="history_title">Activity History</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_hint">Save pace calculations from the main screen</string>
+
+    <string name="recycle_bin_title">Recycle Bin</string>
+    <string name="recycle_bin_empty">Recycle Bin Empty</string>
+    <string name="dialog_delete_title">Permanently Delete</string>
+    <string name="dialog_delete_message">Are you sure you want to permanently delete this data from the Recycle Bin?</string>
+    <string name="btn_confirm_delete">Delete</string>
+    <string name="btn_cancel_delete">Cancel</string>
 </resources>
