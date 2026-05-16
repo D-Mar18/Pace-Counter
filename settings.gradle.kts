@@ -21,6 +21,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-
 rootProject.name = "Pace Counter"
 include(":app")
+
