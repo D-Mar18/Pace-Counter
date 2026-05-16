@@ -44,9 +44,14 @@ fun AboutScreen(
 
     Scaffold(
         modifier = Modifier.background(gradientBrush),
-        containerColor = Color.Transparent,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                ),
                 title = {
                     Text(
                         text = stringResource(R.string.about_title),
@@ -64,11 +69,6 @@ fun AboutScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF1A1A2E).copy(alpha = 0.9f),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
-                )
             )
         }
     ) { innerPadding ->
@@ -80,6 +80,7 @@ fun AboutScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // App Icon
             Box(
                 modifier = Modifier
                     .size(100.dp)
@@ -103,11 +104,12 @@ fun AboutScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
+            // App Name
             Text(
                 text = stringResource(R.string.app_name),
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = Color(0xFFE94560),
                 style = TextStyle(
                     shadow = Shadow(
                         color = Color.Black.copy(alpha = 0.3f),
@@ -173,6 +175,39 @@ fun AboutScreen(
                         text = stringResource(R.string.nim),
                         fontSize = 14.sp,
                         color = Color.White.copy(alpha = 0.6f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF16213E).copy(alpha = 0.85f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.features_title),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFE94560)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "• ${stringResource(R.string.feature_1)}\n" +
+                                "• ${stringResource(R.string.feature_2)}\n" +
+                                "• ${stringResource(R.string.feature_3)}\n" +
+                                "• ${stringResource(R.string.feature_4)}\n" +
+                                "• ${stringResource(R.string.feature_5)}\n" +
+                                "• ${stringResource(R.string.feature_6)}",
+                        fontSize = 13.sp,
+                        color = Color.White.copy(alpha = 0.8f),
+                        lineHeight = 22.sp
                     )
                 }
             }

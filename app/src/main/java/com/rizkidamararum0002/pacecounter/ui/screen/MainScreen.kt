@@ -2,6 +2,7 @@ package com.rizkidamararum0002.pacecounter.ui.screen
 
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,9 +34,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.rizkidamararum0002.pacecounter.R
+import com.rizkidamararum0002.pacecounter.database.PaceDb
 import com.rizkidamararum0002.pacecounter.navigation.Screen
+import com.rizkidamararum0002.pacecounter.util.SettingsPreferences
+import com.rizkidamararum0002.pacecounter.util.ViewModelFactory
+import com.rizkidamararum0002.pacecounter.viewmodel.MainViewModel
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
 
@@ -46,6 +54,14 @@ fun MainScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+
+    val database = PaceDb.getInstance(context)
+    val preferences = SettingsPreferences(context)
+    val factory = ViewModelFactory(database.dao, preferences)
+    val viewModel: MainViewModel = viewModel(factory = factory)
+
+    val isDarkMode by viewModel.isDarkMode.collectAsState()
+
     val modeEasy = stringResource(R.string.mode_easy)
     val modeModerate = stringResource(R.string.mode_moderate)
     val modeFast = stringResource(R.string.mode_fast)
@@ -64,6 +80,8 @@ fun MainScreen(
     val appName = stringResource(R.string.app_name)
     val paceCalculatorTitle = stringResource(R.string.pace_calculator_title)
     val runnerIllustration = stringResource(R.string.runner_illustration)
+    val saveText = stringResource(R.string.save)
+    val savedToHistoryText = stringResource(R.string.saved_to_history)
 
     val paceModes = listOf(modeEasy, modeModerate, modeFast)
 
@@ -142,18 +160,22 @@ fun MainScreen(
     }
 
     val gradientBrush = Brush.verticalGradient(
-        colors = listOf(
-            Color(0xFF1A1A2E),
-            Color(0xFF0F3460),
-            Color(0xFF1A1A2E)
-        )
+        colors = if (isDarkMode) {
+            listOf(Color(0xFF121212), Color(0xFF1E1E1E), Color(0xFF121212))
+        } else {
+            listOf(Color(0xFF1A1A2E), Color(0xFF0F3460), Color(0xFF1A1A2E))
+        }
     )
 
     Scaffold(
         modifier = Modifier.background(gradientBrush),
-        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                ),
                 title = {
                     Text(
                         text = appName,
@@ -162,13 +184,21 @@ fun MainScreen(
                         color = Color.White
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF1A1A2E).copy(alpha = 0.9f),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White,
-                    actionIconContentColor = Color.White
-                ),
                 actions = {
+                    IconButton(onClick = { viewModel.toggleTheme(!isDarkMode) }) {
+                        Icon(
+                            imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = null,
+                            tint = Color.White
+                        )
+                    }
+                    IconButton(onClick = { navController.navigate(Screen.History.route) }) {
+                        Icon(
+                            imageVector = Icons.Default.History,
+                            contentDescription = null,
+                            tint = Color.White
+                        )
+                    }
                     IconButton(onClick = { navController.navigate(Screen.About.route) }) {
                         Icon(
                             imageVector = Icons.Default.Info,
@@ -230,7 +260,7 @@ fun MainScreen(
             )
 
             Text(
-                text = if (stringResource(R.string.app_name) == "Pace Counter") "Calculate your running pace" else "Hitung kecepatan larimu",
+                text = if (appName == "Pace Counter") "Calculate your running pace" else "Hitung kecepatan larimu",
                 fontSize = 14.sp,
                 color = Color.White.copy(alpha = 0.7f),
                 modifier = Modifier.padding(bottom = 24.dp)
@@ -240,7 +270,7 @@ fun MainScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF16213E).copy(alpha = 0.85f)
+                    containerColor = if (isDarkMode) Color(0xFF2D2D2D) else Color(0xFF16213E).copy(alpha = 0.85f)
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
             ) {
@@ -333,18 +363,20 @@ fun MainScreen(
 
                     var expanded by remember { mutableStateOf(false) }
 
-                    Box(modifier = Modifier.fillMaxWidth()) {
+                    ExposedDropdownMenuBox(
+                        expanded = expanded,
+                        onExpandedChange = { expanded = !expanded },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         OutlinedTextField(
                             value = selectedPaceMode,
                             onValueChange = {},
                             readOnly = true,
                             label = { Text(paceModeLabel, color = Color.White.copy(alpha = 0.7f)) },
-                            trailingIcon = {
-                                IconButton(onClick = { expanded = !expanded }) {
-                                    Icon(Icons.Default.ArrowDropDown, null, tint = Color.White)
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
@@ -354,10 +386,10 @@ fun MainScreen(
                             )
                         )
 
-                        DropdownMenu(
+                        ExposedDropdownMenu(
                             expanded = expanded,
                             onDismissRequest = { expanded = false },
-                            containerColor = Color(0xFF16213E)
+                            modifier = Modifier.background(if (isDarkMode) Color(0xFF2D2D2D) else Color(0xFF16213E))
                         ) {
                             paceModes.forEach { mode ->
                                 DropdownMenuItem(
@@ -421,12 +453,13 @@ fun MainScreen(
 
                         Surface(
                             shape = RoundedCornerShape(20.dp),
-                            color = Color(0xFFE94560).copy(alpha = 0.2f)
+                            color = Color(0xFFE94560).copy(alpha = 0.2f),
+                            modifier = Modifier.padding(bottom = 8.dp)
                         ) {
                             Text(selectedPaceMode, fontSize = 13.sp, color = Color(0xFFE94560), modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         Button(
                             onClick = { shareResult(context, paceResult!!) },
@@ -438,9 +471,32 @@ fun MainScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(shareText)
                         }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Button(
+                            onClick = {
+                                val jrk = parseDecimalInput(jarakInput) ?: 0.0
+                                val mnt = menitInput.toIntOrNull() ?: 0
+                                val dtk = detikInput.toIntOrNull() ?: 0
+                                val formatPaceStr = paceResult?.let { formatPace(it) } ?: "0:00"
+                                val tglStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+
+                                viewModel.simpanHistory(jrk, "$mnt:$dtk", formatPaceStr, selectedPaceMode, tglStr)
+                                Toast.makeText(context, savedToHistoryText, Toast.LENGTH_SHORT).show()
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50), contentColor = Color.White)
+                        ) {
+                            Icon(Icons.Default.Save, null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(saveText)
+                        }
                     }
                 }
             }
+            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
