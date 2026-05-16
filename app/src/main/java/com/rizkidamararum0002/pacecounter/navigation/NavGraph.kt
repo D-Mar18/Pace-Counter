@@ -3,11 +3,12 @@ package com.rizkidamararum0002.pacecounter.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.rizkidamararum0002.pacecounter.ui.screen.AboutScreen
-import com.rizkidamararum0002.pacecounter.ui.screen.MainScreen
+import androidx.navigation.navArgument
+import com.rizkidamararum0002.pacecounter.ui.screen.*
 
 @Composable
 fun SetupNavGraph(
@@ -24,6 +25,24 @@ fun SetupNavGraph(
         }
         composable(route = Screen.About.route) {
             AboutScreen(navController = navController)
+        }
+        composable(route = Screen.History.route) {
+            HistoryScreen(navController = navController)
+        }
+        composable(
+            route = "${Screen.EditHistory.route}?$HISTORY_ID={$HISTORY_ID}",
+            arguments = listOf(
+                navArgument(HISTORY_ID) {
+                    type = NavType.LongType
+                    defaultValue = -1L
+                }
+            )
+        ) { backStackEntry ->
+            val historyId = backStackEntry.arguments?.getLong(HISTORY_ID) ?: -1L
+            EditHistoryScreen(
+                navController = navController,
+                historyId = if (historyId != -1L) historyId else null
+            )
         }
     }
 }
