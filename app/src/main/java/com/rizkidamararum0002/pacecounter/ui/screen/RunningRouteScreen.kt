@@ -97,7 +97,7 @@ fun RunningRouteScreen(
     var distanceInput by rememberSaveable { mutableStateOf("") }
     var startPointInput by rememberSaveable { mutableStateOf("") }
     var cityInput by rememberSaveable { mutableStateOf("") }
-    var deleteTarget by remember { mutableStateOf<RoutePost?>(null) }
+    val deleteTarget = remember { mutableStateOf<RoutePost?>(null) }
     var editingPost by remember { mutableStateOf<RoutePost?>(null) }
 
     val imagePicker = rememberLauncherForActivityResult(
@@ -121,24 +121,24 @@ fun RunningRouteScreen(
         }
     }
 
-    if (deleteTarget != null) {
+    if (deleteTarget.value != null) {
         AlertDialog(
-            onDismissRequest = { deleteTarget = null },
+            onDismissRequest = { deleteTarget.value = null },
             title = { Text(stringResource(R.string.route_post_delete_title)) },
             text = { Text(stringResource(R.string.route_post_delete_message)) },
             confirmButton = {
                 Button(
                     enabled = !requestState.isLoading,
                     onClick = {
-                        deleteTarget?.let { viewModel.deleteRoutePost(context, it) }
-                        deleteTarget = null
+                        deleteTarget.value?.let { viewModel.deleteRoutePost(context, it) }
+                        deleteTarget.value = null
                     }
                 ) {
                     Text(stringResource(R.string.btn_confirm_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) {
+                TextButton(onClick = { deleteTarget.value = null }) {
                     Text(stringResource(R.string.btn_cancel_delete))
                 }
             }
@@ -224,7 +224,7 @@ fun RunningRouteScreen(
                         },
                         onDelete = {
                             viewModel.clearRoutePostRequestState()
-                            deleteTarget = post
+                            deleteTarget.value = post
                         }
                     )
                 }

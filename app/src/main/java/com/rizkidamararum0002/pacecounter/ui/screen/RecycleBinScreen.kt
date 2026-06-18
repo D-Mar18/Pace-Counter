@@ -63,20 +63,20 @@ fun RecycleBinScreen(
     val recycleBinHistory by viewModel.recycleBinHistory.collectAsState()
     val pacePrefix = stringResource(R.string.pace_prefix)
 
-    var showDeleteDialog by remember { mutableStateOf(false) }
-    var selectedItem by remember { mutableStateOf<PaceHistory?>(null) }
+    val showDeleteDialog = remember { mutableStateOf(false) }
+    val selectedItem = remember { mutableStateOf<PaceHistory?>(null) }
 
-    if (showDeleteDialog && selectedItem != null) {
+    if (showDeleteDialog.value && selectedItem.value != null) {
         AlertDialog(
-            onDismissRequest = { showDeleteDialog = false },
+            onDismissRequest = { showDeleteDialog.value = false },
             title = { Text(stringResource(R.string.dialog_delete_title)) },
             text = { Text(stringResource(R.string.dialog_delete_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        selectedItem?.let { viewModel.hapusPermanen(it) }
-                        showDeleteDialog = false
-                        selectedItem = null
+                        selectedItem.value?.let { viewModel.hapusPermanen(it) }
+                        showDeleteDialog.value = false
+                        selectedItem.value = null
                     }
                 ) {
                     Text(stringResource(R.string.btn_confirm_delete))
@@ -85,8 +85,8 @@ fun RecycleBinScreen(
             dismissButton = {
                 TextButton(
                     onClick = {
-                        showDeleteDialog = false
-                        selectedItem = null
+                        showDeleteDialog.value = false
+                        selectedItem.value = null
                     }
                 ) {
                     Text(stringResource(R.string.btn_cancel_delete))
@@ -184,8 +184,8 @@ fun RecycleBinScreen(
                                 }
                                 IconButton(
                                     onClick = {
-                                        selectedItem = item
-                                        showDeleteDialog = true
+                                        selectedItem.value = item
+                                        showDeleteDialog.value = true
                                     }
                                 ) {
                                     Icon(

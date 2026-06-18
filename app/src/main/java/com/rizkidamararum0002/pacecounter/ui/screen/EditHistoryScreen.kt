@@ -78,7 +78,7 @@ fun EditHistoryScreen(
     var detikText by remember { mutableStateOf("") }
     var modeText by remember { mutableStateOf(paceModes[0]) }
     var tanggalText by remember { mutableStateOf("") }
-    var showDeleteDialog by remember { mutableStateOf(false) }
+    val showDeleteDialog = remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
 
     val editingHistoryId = historyId?.takeIf { it != -1L }
@@ -97,9 +97,9 @@ fun EditHistoryScreen(
         }
     }
 
-    if (showDeleteDialog) {
+    if (showDeleteDialog.value) {
         AlertDialog(
-            onDismissRequest = { showDeleteDialog = false },
+            onDismissRequest = { showDeleteDialog.value = false },
             title = { Text(stringResource(R.string.dialog_delete_title), color = MaterialTheme.colorScheme.surface)},
             text = { Text(stringResource(R.string.dialog_delete_message)) },
             confirmButton = {
@@ -111,7 +111,7 @@ fun EditHistoryScreen(
                                 viewModel.pindahkanKeRecycleBin(history)
                             }
                         }
-                        showDeleteDialog = false
+                        showDeleteDialog.value = false
                         navController.popBackStack()
                     }
                 ) {
@@ -119,7 +119,7 @@ fun EditHistoryScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
+                TextButton(onClick = { showDeleteDialog.value = false }) {
                     Text(stringResource(R.string.btn_cancel_delete))
                 }
             }
@@ -145,7 +145,7 @@ fun EditHistoryScreen(
                 },
                 actions = {
                     if (isEditMode) {
-                        IconButton(onClick = { showDeleteDialog = true }) {
+                        IconButton(onClick = { showDeleteDialog.value = true }) {
                             Icon(Icons.Default.Delete, contentDescription = null)
                         }
                     }
