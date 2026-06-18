@@ -33,6 +33,12 @@ fun SetupNavGraph(
                 onLogout = onLogout
             )
         }
+        composable(route = Screen.RunningRoute.route) {
+            RunningRouteScreen(
+                navController = navController,
+                authSession = authSession
+            )
+        }
         composable(route = Screen.About.route) {
             AboutScreen(navController = navController)
         }

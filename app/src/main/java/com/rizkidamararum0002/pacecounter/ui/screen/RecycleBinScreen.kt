@@ -61,6 +61,7 @@ fun RecycleBinScreen(
     val viewModel: MainViewModel = viewModel(factory = factory)
 
     val recycleBinHistory by viewModel.recycleBinHistory.collectAsState()
+    val pacePrefix = stringResource(R.string.pace_prefix)
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var selectedItem by remember { mutableStateOf<PaceHistory?>(null) }
@@ -151,11 +152,16 @@ fun RecycleBinScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "${item.jarak} km - ${item.menit}:${item.detik}",
+                                    text = stringResource(
+                                        R.string.distance_time_value,
+                                        item.jarak,
+                                        item.menit,
+                                        item.detik
+                                    ),
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "Pace: ${item.pace}",
+                                    text = pacePrefix.format(item.pace),
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Text(

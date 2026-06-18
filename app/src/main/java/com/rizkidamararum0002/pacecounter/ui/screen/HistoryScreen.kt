@@ -65,6 +65,7 @@ fun HistoryScreen(
 
     val activeHistory by viewModel.activeHistory.collectAsState()
     val isGridLayout by viewModel.isGrid.collectAsState()
+    val pacePrefix = stringResource(R.string.pace_prefix)
 
     Scaffold(
         topBar = {
@@ -132,8 +133,11 @@ fun HistoryScreen(
                                 }
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
-                                Text("${history.jarak} km", fontWeight = FontWeight.Bold)
-                                Text("Pace: ${history.pace}")
+                                Text(
+                                    text = stringResource(R.string.distance_value, history.jarak),
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(pacePrefix.format(history.pace))
                                 Text(history.mode, style = MaterialTheme.typography.bodySmall)
                             }
                         }
@@ -164,8 +168,17 @@ fun HistoryScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column {
-                                    Text("${history.jarak} km - ${history.menit}:${history.detik}", fontWeight = FontWeight.Bold,  color = MaterialTheme.colorScheme.surface)
-                                    Text("Pace: ${history.pace}", color = MaterialTheme.colorScheme.primary)
+                                    Text(
+                                        text = stringResource(
+                                            R.string.distance_time_value,
+                                            history.jarak,
+                                            history.menit,
+                                            history.detik
+                                        ),
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.surface
+                                    )
+                                    Text(pacePrefix.format(history.pace), color = MaterialTheme.colorScheme.primary)
                                 }
                                 Text(history.mode, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.surface)
                             }

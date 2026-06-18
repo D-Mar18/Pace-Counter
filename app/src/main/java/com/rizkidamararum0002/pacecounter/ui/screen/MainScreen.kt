@@ -87,6 +87,7 @@ fun MainScreen(
     val kilometerUnit = stringResource(R.string.kilometer_unit)
     val paceUnit = stringResource(R.string.pace_unit)
     val profileMenu = stringResource(R.string.profile_menu)
+    val runningRouteMenu = stringResource(R.string.running_route_menu)
 
     val paceModes = listOf(modeEasy, modeModerate, modeFast)
 
@@ -194,6 +195,13 @@ fun MainScreen(
                         Icon(
                             imageVector = Icons.Default.AccountCircle,
                             contentDescription = profileMenu,
+                            tint = Color.White
+                        )
+                    }
+                    IconButton(onClick = { navController.navigate(Screen.RunningRoute.route) }) {
+                        Icon(
+                            imageVector = Icons.Default.CloudSync,
+                            contentDescription = runningRouteMenu,
                             tint = Color.White
                         )
                     }

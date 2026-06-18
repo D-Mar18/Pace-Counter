@@ -2,6 +2,7 @@ package com.rizkidamararum0002.pacecounter.database
 
 import androidx.room.*
 import com.rizkidamararum0002.pacecounter.model.PaceHistory
+import com.rizkidamararum0002.pacecounter.model.RoutePost
 import com.rizkidamararum0002.pacecounter.model.RunningGoal
 import kotlinx.coroutines.flow.Flow
 
@@ -31,4 +32,13 @@ interface PaceDao {
 
     @Update
     suspend fun updateGoal(goal: RunningGoal)
+
+    @Query("SELECT * FROM route_posts WHERE ownerEmail = :ownerEmail ORDER BY id DESC")
+    fun getRoutePosts(ownerEmail: String): Flow<List<RoutePost>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRoutePost(post: RoutePost)
+
+    @Delete
+    suspend fun deleteRoutePost(post: RoutePost)
 }
