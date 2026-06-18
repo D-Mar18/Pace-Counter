@@ -5,6 +5,18 @@
     <string name="back">Back</string>
     <string name="share">Share</string>
     <string name="pace_calculator_title">Pace Calculator</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to keep your pace data connected to your profile.</string>
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="profile">Profile</string>
+    <string name="profile_photo">Profile photo</string>
+    <string name="profile_menu">Open profile</string>
+    <string name="google_sign_in">Continue with Google</string>
+    <string name="google_sign_in_failed">Google sign-in failed. Please try again.</string>
+    <string name="google_sign_in_failed_with_code">Google sign-in failed. Status code: %1$d</string>
+    <string name="google_client_missing">Google client ID is missing from local.properties.</string>
+    <string name="session_active">You are logged in and your session will stay active.</string>
 
     <string name="jarak_label">Distance (km)</string>
     <string name="waktu_label">Time</string>
@@ -28,6 +40,12 @@
     <string name="developer_name">Rizki Damar Arum</string>
     <string name="nim">NIM: 607062400002</string>
     <string name="runner_illustration">Runner illustration</string>
+    <string name="main_subtitle">Calculate your running pace</string>
+    <string name="distance_placeholder">e.g., 5.5</string>
+    <string name="kilometer_unit">km</string>
+    <string name="pace_unit">min / km</string>
+    <string name="pace_value_with_unit">%1$s min/km</string>
+    <string name="pace_prefix">Pace: %1$s</string>
     <string name="history">History</string>
     <string name="save">Save</string>
     <string name="saved_to_history">Saved to history!</string>

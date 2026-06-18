@@ -9,9 +9,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.rizkidamararum0002.pacecounter.ui.screen.*
+import com.rizkidamararum0002.pacecounter.util.AuthSession
 
 @Composable
 fun SetupNavGraph(
+    authSession: AuthSession,
+    onLogout: () -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
@@ -22,6 +25,13 @@ fun SetupNavGraph(
     ) {
         composable(route = Screen.Main.route) {
             MainScreen(navController = navController)
+        }
+        composable(route = Screen.Profile.route) {
+            ProfileScreen(
+                navController = navController,
+                authSession = authSession,
+                onLogout = onLogout
+            )
         }
         composable(route = Screen.About.route) {
             AboutScreen(navController = navController)

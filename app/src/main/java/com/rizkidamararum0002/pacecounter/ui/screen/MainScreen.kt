@@ -82,6 +82,11 @@ fun MainScreen(
     val runnerIllustration = stringResource(R.string.runner_illustration)
     val saveText = stringResource(R.string.save)
     val savedToHistoryText = stringResource(R.string.saved_to_history)
+    val mainSubtitle = stringResource(R.string.main_subtitle)
+    val distancePlaceholder = stringResource(R.string.distance_placeholder)
+    val kilometerUnit = stringResource(R.string.kilometer_unit)
+    val paceUnit = stringResource(R.string.pace_unit)
+    val profileMenu = stringResource(R.string.profile_menu)
 
     val paceModes = listOf(modeEasy, modeModerate, modeFast)
 
@@ -185,6 +190,13 @@ fun MainScreen(
                     )
                 },
                 actions = {
+                    IconButton(onClick = { navController.navigate(Screen.Profile.route) }) {
+                        Icon(
+                            imageVector = Icons.Default.AccountCircle,
+                            contentDescription = profileMenu,
+                            tint = Color.White
+                        )
+                    }
                     IconButton(onClick = { viewModel.toggleTheme(!isDarkMode) }) {
                         Icon(
                             imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
@@ -260,7 +272,7 @@ fun MainScreen(
             )
 
             Text(
-                text = if (appName == "Pace Counter") "Calculate your running pace" else "Hitung kecepatan larimu",
+                text = mainSubtitle,
                 fontSize = 14.sp,
                 color = Color.White.copy(alpha = 0.7f),
                 modifier = Modifier.padding(bottom = 24.dp)
@@ -286,10 +298,10 @@ fun MainScreen(
                             jarakError = false
                         },
                         label = { Text(jarakLabel, color = Color.White.copy(alpha = 0.7f)) },
-                        placeholder = { Text("e.g., 5.5", color = Color.White.copy(alpha = 0.5f)) },
+                        placeholder = { Text(distancePlaceholder, color = Color.White.copy(alpha = 0.5f)) },
                         isError = jarakError,
                         supportingText = { if (jarakError) Text(errorJarak) },
-                        trailingIcon = { Text("km", color = Color.White.copy(alpha = 0.6f), fontWeight = FontWeight.Bold) },
+                        trailingIcon = { Text(kilometerUnit, color = Color.White.copy(alpha = 0.6f), fontWeight = FontWeight.Bold) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -448,7 +460,7 @@ fun MainScreen(
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFE94560)
                         )
-                        Text("min / km", fontSize = 14.sp, color = Color.White.copy(alpha = 0.5f))
+                        Text(paceUnit, fontSize = 14.sp, color = Color.White.copy(alpha = 0.5f))
                         Spacer(modifier = Modifier.height(16.dp))
 
                         Surface(

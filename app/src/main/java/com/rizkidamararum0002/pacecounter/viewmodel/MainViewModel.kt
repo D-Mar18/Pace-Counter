@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rizkidamararum0002.pacecounter.database.PaceDao
 import com.rizkidamararum0002.pacecounter.model.PaceHistory
+import com.rizkidamararum0002.pacecounter.util.AuthSession
 import com.rizkidamararum0002.pacecounter.util.SettingsPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,6 +40,27 @@ class MainViewModel(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = false
     )
+
+    val authSession: StateFlow<AuthSession> = preferences.getAuthSession().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = AuthSession()
+    )
+
+    fun login(name: String, email: String, avatarUrl: String, idToken: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val generatedName = name.ifBlank {
+                email.substringBefore("@").replaceFirstChar { char -> char.uppercase() }
+            }
+            preferences.saveAuthSession(generatedName, email, avatarUrl, idToken)
+        }
+    }
+
+    fun logout() {
+        viewModelScope.launch(Dispatchers.IO) {
+            preferences.clearAuthSession()
+        }
+    }
 
     fun simpanHistory(jarak: Double, waktu: String, pace: String, mode: String, tanggal: String) {
         viewModelScope.launch(Dispatchers.IO) {

@@ -71,6 +71,7 @@ fun EditHistoryScreen(
     val modeModerate = stringResource(R.string.mode_moderate)
     val modeFast = stringResource(R.string.mode_fast)
     val paceModes = listOf(modeEasy, modeModerate, modeFast)
+    val paceValueWithUnit = stringResource(R.string.pace_value_with_unit)
 
     var jarakText by remember { mutableStateOf("") }
     var menitText by remember { mutableStateOf("") }
@@ -80,11 +81,12 @@ fun EditHistoryScreen(
     var showDeleteDialog by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
 
-    val isEditMode = historyId != null && historyId != -1L
+    val editingHistoryId = historyId?.takeIf { it != -1L }
+    val isEditMode = editingHistoryId != null
 
     LaunchedEffect(historyId, activeHistory) {
-        if (isEditMode && historyId != null) {
-            val history = activeHistory.find { it.id == historyId }
+        if (editingHistoryId != null) {
+            val history = activeHistory.find { it.id == editingHistoryId }
             if (history != null) {
                 jarakText = history.jarak.toString()
                 menitText = history.menit.toString()
@@ -157,12 +159,14 @@ fun EditHistoryScreen(
                                 val paceValue = if (jarakDouble > 0) totalMenit / jarakDouble else 0.0
                                 val paceMinutes = paceValue.toInt()
                                 val paceSeconds = ((paceValue - paceMinutes) * 60).toInt()
-                                val paceFormatted = String.format(Locale.US, "%d:%02d min/km", paceMinutes, abs(paceSeconds))
+                                val paceFormatted = paceValueWithUnit.format(
+                                    String.format(Locale.US, "%d:%02d", paceMinutes, abs(paceSeconds))
+                                )
                                 val tglStr = if (isEditMode && tanggalText.isNotBlank()) tanggalText else SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
 
-                                if (isEditMode && historyId != null) {
+                                if (editingHistoryId != null) {
                                     val updatedHistory = PaceHistory(
-                                        id = historyId,
+                                        id = editingHistoryId,
                                         jarak = jarakDouble,
                                         menit = menitInt,
                                         detik = detikInt,

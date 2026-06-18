@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rizkidamararum0002.pacecounter.database.PaceDb
 import com.rizkidamararum0002.pacecounter.navigation.SetupNavGraph
+import com.rizkidamararum0002.pacecounter.ui.screen.LoginScreen
 import com.rizkidamararum0002.pacecounter.ui.theme.PaceCounterTheme
 import com.rizkidamararum0002.pacecounter.util.SettingsPreferences
 import com.rizkidamararum0002.pacecounter.util.ViewModelFactory
@@ -30,13 +31,21 @@ class MainActivity : ComponentActivity() {
             val viewModel: MainViewModel = viewModel(factory = factory)
 
             val isDarkMode by viewModel.isDarkMode.collectAsState()
+            val authSession by viewModel.authSession.collectAsState()
 
             PaceCounterTheme(darkTheme = isDarkMode) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    SetupNavGraph()
+                    if (authSession.isLoggedIn) {
+                        SetupNavGraph(
+                            authSession = authSession,
+                            onLogout = viewModel::logout
+                        )
+                    } else {
+                        LoginScreen(onLogin = viewModel::login)
+                    }
                 }
             }
         }
