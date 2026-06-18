@@ -14,6 +14,7 @@ import com.rizkidamararum0002.pacecounter.util.AuthSession
 @Composable
 fun SetupNavGraph(
     authSession: AuthSession,
+    isDarkMode: Boolean,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
@@ -30,6 +31,7 @@ fun SetupNavGraph(
             ProfileScreen(
                 navController = navController,
                 authSession = authSession,
+                isDarkMode = isDarkMode,
                 onLogout = onLogout
             )
         }

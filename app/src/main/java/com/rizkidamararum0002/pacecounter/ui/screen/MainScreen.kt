@@ -447,7 +447,9 @@ fun MainScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF0F3460).copy(alpha = 0.9f))
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isDarkMode) Color(0xFF2D2D2D) else Color(0xFF0F3460).copy(alpha = 0.9f)
+                    )
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -473,7 +475,7 @@ fun MainScreen(
 
                         Surface(
                             shape = RoundedCornerShape(20.dp),
-                            color = Color(0xFFE94560).copy(alpha = 0.2f),
+                            color = if (isDarkMode) Color(0xFFE94560).copy(alpha = 0.16f) else Color(0xFFE94560).copy(alpha = 0.2f),
                             modifier = Modifier.padding(bottom = 8.dp)
                         ) {
                             Text(selectedPaceMode, fontSize = 13.sp, color = Color(0xFFE94560), modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
@@ -485,7 +487,10 @@ fun MainScreen(
                             onClick = { shareResult(context, paceResult!!) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF533483), contentColor = Color.White)
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isDarkMode) Color(0xFF3A3A3A) else Color(0xFF533483),
+                                contentColor = Color.White
+                            )
                         ) {
                             Icon(Icons.Default.Share, null)
                             Spacer(modifier = Modifier.width(8.dp))
@@ -507,7 +512,10 @@ fun MainScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50), contentColor = Color.White)
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isDarkMode) Color(0xFF3E7D45) else Color(0xFF4CAF50),
+                                contentColor = Color.White
+                            )
                         ) {
                             Icon(Icons.Default.Save, null)
                             Spacer(modifier = Modifier.width(8.dp))

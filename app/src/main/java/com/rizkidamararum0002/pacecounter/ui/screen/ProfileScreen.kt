@@ -43,6 +43,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.rizkidamararum0002.pacecounter.R
+import com.rizkidamararum0002.pacecounter.ui.theme.BlueCardContainer
+import com.rizkidamararum0002.pacecounter.ui.theme.CrimsonPink
+import com.rizkidamararum0002.pacecounter.ui.theme.DarkNavyBackground
+import com.rizkidamararum0002.pacecounter.ui.theme.DarkAppBarContainer
+import com.rizkidamararum0002.pacecounter.ui.theme.DarkSurfaceCard
+import com.rizkidamararum0002.pacecounter.ui.theme.PureDarkBackground
 import com.rizkidamararum0002.pacecounter.util.AuthSession
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,6 +56,7 @@ import com.rizkidamararum0002.pacecounter.util.AuthSession
 fun ProfileScreen(
     navController: NavHostController,
     authSession: AuthSession,
+    isDarkMode: Boolean,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -57,14 +64,20 @@ fun ProfileScreen(
         authSession.email.substringBefore("@")
     }
     val profileInitial = displayName.firstOrNull()?.uppercase() ?: "?"
+    val backgroundColor = if (isDarkMode) PureDarkBackground else DarkNavyBackground
+    val appBarColor = if (isDarkMode) DarkAppBarContainer else BlueCardContainer
+    val cardColor = if (isDarkMode) DarkSurfaceCard else BlueCardContainer
+    val innerCardColor = if (isDarkMode) DarkAppBarContainer else DarkNavyBackground
+    val logoutColor = if (isDarkMode) CrimsonPink else MaterialTheme.colorScheme.error
 
     Scaffold(
+        containerColor = backgroundColor,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface,
-                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                    containerColor = appBarColor,
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
                 ),
                 title = { Text(stringResource(R.string.profile)) },
                 navigationIcon = {
@@ -82,13 +95,14 @@ fun ProfileScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .background(backgroundColor)
                 .padding(20.dp),
             contentAlignment = Alignment.Center
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    containerColor = cardColor
                 )
             ) {
                 Column(
@@ -105,7 +119,7 @@ fun ProfileScreen(
                             .background(
                                 Brush.linearGradient(
                                     listOf(
-                                        MaterialTheme.colorScheme.primary,
+                                        CrimsonPink,
                                         MaterialTheme.colorScheme.tertiary
                                     )
                                 )
@@ -137,7 +151,7 @@ fun ProfileScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface
+                            containerColor = innerCardColor
                         )
                     ) {
                         Column(
@@ -151,12 +165,13 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.AccountCircle,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = CrimsonPink
                                 )
                                 Text(
                                     text = displayName,
                                     style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
                                 )
                             }
 
@@ -167,12 +182,12 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.Email,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = CrimsonPink
                                 )
                                 Text(
                                     text = authSession.email,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = Color.White.copy(alpha = 0.72f)
                                 )
                             }
                         }
@@ -183,7 +198,7 @@ fun ProfileScreen(
                     Text(
                         text = stringResource(R.string.session_active),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.78f),
                         textAlign = TextAlign.Center
                     )
 
@@ -196,7 +211,7 @@ fun ProfileScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error
+                            containerColor = logoutColor
                         )
                     ) {
                         Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null)

@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
                     if (authSession.isLoggedIn) {
                         SetupNavGraph(
                             authSession = authSession,
+                            isDarkMode = isDarkMode,
                             onLogout = viewModel::logout
                         )
                     } else {
