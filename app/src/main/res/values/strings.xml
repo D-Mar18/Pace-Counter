@@ -70,7 +70,7 @@
     <string name="error_waktu_kosong">Please enter time (minutes or seconds)</string>
     <string name="error_waktu_positif">Time must be greater than 0</string>
     <string name="about_title">About</string>
-    <string name="about_description">Pace Counter is a running pace calculator app designed to help runners calculate their running pace easily.</string>
+    <string name="about_description">Pace Counter helps runners calculate pace, manage activity history, and share Bandung running routes with online and offline support.</string>
     <string name="developer">Developer</string>
     <string name="developer_name">Rizki Damar Arum</string>
     <string name="nim">NIM: 607062400002</string>
@@ -83,7 +83,7 @@
     <string name="pace_prefix">Pace: %1$s</string>
     <string name="distance_value">%1$.1f km</string>
     <string name="distance_time_value">%1$.1f km - %2$d:%3$d</string>
-    <string name="features_list">- %1$s\n- %2$s\n- %3$s\n- %4$s\n- %5$s\n- %6$s</string>
+    <string name="features_list">- %1$s\n- %2$s\n- %3$s\n- %4$s\n- %5$s\n- %6$s\n- %7$s\n- %8$s\n- %9$s\n- %10$s</string>
     <string name="save">Save</string>
     <string name="saved_to_history">Saved to history!</string>
     <string name="features_title">Features</string>
@@ -93,6 +93,10 @@
     <string name="feature_4">Multi-language support</string>
     <string name="feature_5">Save calculation to history</string>
     <string name="feature_6">View and edit history in list/grid</string>
+    <string name="feature_7">Google login, persistent session, and profile page</string>
+    <string name="feature_8">Bandung running routes from online JSON with images</string>
+    <string name="feature_9">Upload, edit, and delete route posts with photo and route details</string>
+    <string name="feature_10">Room offline-first cache, loading indicator, and no-internet handling</string>
     <string name="history_title">Activity History</string>
     <string name="history_empty">No history yet</string>
 

@@ -75,14 +75,14 @@
     <string name="pace_prefix">Pace: %1$s</string>
     <string name="distance_value">%1$.1f km</string>
     <string name="distance_time_value">%1$.1f km - %2$d:%3$d</string>
-    <string name="features_list">- %1$s\n- %2$s\n- %3$s\n- %4$s\n- %5$s\n- %6$s</string>
+    <string name="features_list">- %1$s\n- %2$s\n- %3$s\n- %4$s\n- %5$s\n- %6$s\n- %7$s\n- %8$s\n- %9$s\n- %10$s</string>
 
     <string name="error_jarak">Masukkan jarak yang valid (&gt; 0 km)</string>
     <string name="error_waktu_kosong">Masukkan waktu dalam menit atau detik</string>
     <string name="error_waktu_positif">Waktu harus lebih dari 0</string>
 
     <string name="about_title">Tentang</string>
-    <string name="about_description">Pace Counter is a running pace calculator app designed to help runners calculate their running pace easily.</string>
+    <string name="about_description">Pace Counter membantu pelari menghitung pace, mengelola riwayat aktivitas, dan membagikan rute lari Bandung dengan dukungan online dan offline.</string>
     <string name="developer">Developer</string>
     <string name="developer_name">Rizki Damar Arum</string>
     <string name="nim">NIM: 607062400002</string>
@@ -94,6 +94,10 @@
     <string name="feature_4">Dukungan beberapa bahasa</string>
     <string name="feature_5">Menyimpan perhitungan ke riwayat</string>
     <string name="feature_6">Melihat dan mengubah riwayat dalam list/grid</string>
+    <string name="feature_7">Login Google, sesi tetap aktif, dan halaman profil</string>
+    <string name="feature_8">Rute lari Bandung dari JSON online dengan gambar</string>
+    <string name="feature_9">Upload, ubah, dan hapus postingan rute dengan foto dan detail rute</string>
+    <string name="feature_10">Cache Room offline-first, loading indicator, dan penanganan internet mati</string>
 
     <string name="share_template">Pace lari saya: %1$s menit/km\n Mode: %2$s</string>
 

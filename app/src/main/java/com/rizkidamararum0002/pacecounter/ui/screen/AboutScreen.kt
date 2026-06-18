@@ -50,16 +50,7 @@ fun AboutScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
-    val gradientBrush = Brush.verticalGradient(
-        colors = listOf(
-            Color(0xFF1A1A2E),
-            Color(0xFF16213E),
-            Color(0xFF0F3460)
-        )
-    )
-
     Scaffold(
-        modifier = Modifier.background(gradientBrush),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
@@ -92,6 +83,7 @@ fun AboutScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -103,8 +95,8 @@ fun AboutScreen(
                     .background(
                         Brush.radialGradient(
                             colors = listOf(
-                                Color(0xFFE94560).copy(alpha = 0.3f),
-                                Color(0xFF533483).copy(alpha = 0.1f)
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                                MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f)
                             )
                         )
                     ),
@@ -123,7 +115,7 @@ fun AboutScreen(
                 text = stringResource(R.string.app_name),
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFE94560),
+                color = MaterialTheme.colorScheme.primary,
                 style = TextStyle(
                     shadow = Shadow(
                         color = Color.Black.copy(alpha = 0.3f),
@@ -139,7 +131,7 @@ fun AboutScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF16213E).copy(alpha = 0.85f)
+                    containerColor = MaterialTheme.colorScheme.secondary
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
@@ -159,7 +151,7 @@ fun AboutScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF1A1A2E).copy(alpha = 0.95f)
+                    containerColor = MaterialTheme.colorScheme.surface
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
@@ -170,7 +162,7 @@ fun AboutScreen(
                     Text(
                         text = stringResource(R.string.developer),
                         fontSize = 14.sp,
-                        color = Color(0xFFE94560),
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium
                     )
 
@@ -199,7 +191,7 @@ fun AboutScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF16213E).copy(alpha = 0.85f)
+                    containerColor = MaterialTheme.colorScheme.secondary
                 )
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -207,7 +199,7 @@ fun AboutScreen(
                         text = stringResource(R.string.features_title),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE94560)
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
@@ -218,7 +210,11 @@ fun AboutScreen(
                             stringResource(R.string.feature_3),
                             stringResource(R.string.feature_4),
                             stringResource(R.string.feature_5),
-                            stringResource(R.string.feature_6)
+                            stringResource(R.string.feature_6),
+                            stringResource(R.string.feature_7),
+                            stringResource(R.string.feature_8),
+                            stringResource(R.string.feature_9),
+                            stringResource(R.string.feature_10)
                         ),
                         fontSize = 13.sp,
                         color = Color.White.copy(alpha = 0.8f),
