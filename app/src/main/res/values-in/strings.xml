@@ -7,7 +7,6 @@
     <string name="pace_calculator_title">Kalkulator Pace</string>
     <string name="login_title">Selamat Datang</string>
     <string name="login_subtitle">Masuk untuk menjaga data pace tetap terhubung dengan profilmu.</string>
-    <string name="login">Login</string>
     <string name="logout">Logout</string>
     <string name="profile">Profil</string>
     <string name="profile_photo">Foto profil</string>
@@ -23,10 +22,9 @@
     <string name="running_route_error">Rute lari Bandung tidak dapat dimuat. Silakan coba lagi.</string>
     <string name="running_route_offline">Kamu sedang offline. Data rute tersimpan tetap tampil, tetapi gambar online atau request upload mungkin gagal.</string>
     <string name="running_route_image">Gambar rute lari Bandung</string>
-    <string name="running_route_image_loading">Memuat gambar rute...</string>
+    <string name="running_route_image_loading">Memuat gambar rute</string>
     <string name="running_route_image_error">Gambar tidak dapat dimuat</string>
     <string name="running_route_distance">Jarak lari: %1$s km</string>
-    <string name="running_route_start">Mulai dari %1$s, %2$s</string>
     <string name="running_route_start_point">Start point: %1$s</string>
     <string name="running_route_city">Kota: %1$s</string>
     <string name="route_post_form_title">Bagikan rute larimu</string>
@@ -46,7 +44,7 @@
     <string name="route_post_cancel_edit">Batal ubah</string>
     <string name="route_post_selected_image">Foto rute yang dipilih</string>
     <string name="route_post_image">Foto rute yang diupload</string>
-    <string name="route_post_image_loading">Memuat foto upload...</string>
+    <string name="route_post_image_loading">Memuat foto upload</string>
     <string name="route_post_image_error">Foto upload tidak dapat dimuat</string>
     <string name="route_post_list_title">Postingan rutemu</string>
     <string name="route_post_empty">Belum ada postingan rute</string>
@@ -88,9 +86,6 @@
     <string name="developer">Developer</string>
     <string name="developer_name">Rizki Damar Arum</string>
     <string name="nim">NIM: 607062400002</string>
-    <string name="rating">Rating</string>
-    <string name="compatible">Compatible</string>
-    <string name="free">Free</string>
 
     <string name="features_title">Fitur</string>
     <string name="feature_1">Menghitung pace dari jarak dan waktu</string>
@@ -102,10 +97,8 @@
 
     <string name="share_template">Pace lari saya: %1$s menit/km\n Mode: %2$s</string>
 
-    <string name="history">Riwayat</string>
     <string name="history_title">Riwayat Aktivitas</string>
     <string name="history_empty">Belum ada riwayat aktivitas</string>
-    <string name="history_hint">Simpan perhitungan pace dari halaman utama</string>
     <string name="saved_to_history">Tersimpan ke riwayat!</string>
 
     <string name="recycle_bin_title">Recycle Bin</string>

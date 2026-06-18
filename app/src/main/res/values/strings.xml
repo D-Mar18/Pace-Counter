@@ -7,7 +7,6 @@
     <string name="pace_calculator_title">Pace Calculator</string>
     <string name="login_title">Welcome Back</string>
     <string name="login_subtitle">Sign in to keep your pace data connected to your profile.</string>
-    <string name="login">Login</string>
     <string name="logout">Logout</string>
     <string name="profile">Profile</string>
     <string name="profile_photo">Profile photo</string>
@@ -23,10 +22,9 @@
     <string name="running_route_error">Unable to load Bandung running routes. Please try again.</string>
     <string name="running_route_offline">You are offline. Saved route data is still visible, but online images or upload requests may fail.</string>
     <string name="running_route_image">Bandung running route image</string>
-    <string name="running_route_image_loading">Loading route image...</string>
+    <string name="running_route_image_loading">Loading route image</string>
     <string name="running_route_image_error">Image could not be loaded</string>
     <string name="running_route_distance">Distance: %1$s km</string>
-    <string name="running_route_start">Start from %1$s, %2$s</string>
     <string name="running_route_start_point">Start point: %1$s</string>
     <string name="running_route_city">City: %1$s</string>
     <string name="route_post_form_title">Share your running route</string>
@@ -46,7 +44,7 @@
     <string name="route_post_cancel_edit">Cancel edit</string>
     <string name="route_post_selected_image">Selected route photo</string>
     <string name="route_post_image">Uploaded route photo</string>
-    <string name="route_post_image_loading">Loading uploaded photo...</string>
+    <string name="route_post_image_loading">Loading uploaded photo</string>
     <string name="route_post_image_error">Uploaded photo could not be loaded</string>
     <string name="route_post_list_title">Your route posts</string>
     <string name="route_post_empty">No route posts yet</string>
@@ -86,12 +84,8 @@
     <string name="distance_value">%1$.1f km</string>
     <string name="distance_time_value">%1$.1f km - %2$d:%3$d</string>
     <string name="features_list">- %1$s\n- %2$s\n- %3$s\n- %4$s\n- %5$s\n- %6$s</string>
-    <string name="history">History</string>
     <string name="save">Save</string>
     <string name="saved_to_history">Saved to history!</string>
-    <string name="rating">Rating</string>
-    <string name="compatible">Compatible</string>
-    <string name="free">Free</string>
     <string name="features_title">Features</string>
     <string name="feature_1">Calculate pace from distance and time</string>
     <string name="feature_2">Multiple pace modes (Easy, Moderate, Fast)</string>
@@ -101,7 +95,6 @@
     <string name="feature_6">View and edit history in list/grid</string>
     <string name="history_title">Activity History</string>
     <string name="history_empty">No history yet</string>
-    <string name="history_hint">Save pace calculations from the main screen</string>
 
     <string name="recycle_bin_title">Recycle Bin</string>
     <string name="recycle_bin_empty">Recycle Bin Empty</string>

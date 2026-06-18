@@ -241,12 +241,6 @@ class MainViewModel(
         }
     }
 
-    fun insertHistory(history: PaceHistory) {
-        viewModelScope.launch(Dispatchers.IO) {
-            paceDao.insertHistory(history)
-        }
-    }
-
     fun updateHistory(history: PaceHistory) {
         viewModelScope.launch(Dispatchers.IO) {
             paceDao.updateHistory(history)
