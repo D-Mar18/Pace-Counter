@@ -87,17 +87,33 @@ class MainViewModel(
 
     fun loadBandungRunningRoutes(context: Context) {
         viewModelScope.launch(Dispatchers.IO) {
-            _runningRoutes.value = RunningRouteUiState(isLoading = true)
+            val cachedRoutes = paceDao.getCachedRunningRoutes()
+            _runningRoutes.value = RunningRouteUiState(
+                isLoading = cachedRoutes.isEmpty(),
+                items = cachedRoutes
+            )
 
             try {
                 val items = runningRouteService.getBandungRoutes(context.applicationContext)
+                paceDao.clearRunningRoutes()
+                paceDao.insertRunningRoutes(items)
                 _runningRoutes.value = RunningRouteUiState(
                     items = items,
                     isOffline = !routePostService.hasInternet(context.applicationContext),
                     hasError = items.isEmpty()
                 )
+            } catch (_: NoInternetException) {
+                _runningRoutes.value = RunningRouteUiState(
+                    items = cachedRoutes,
+                    isOffline = true,
+                    hasError = cachedRoutes.isEmpty()
+                )
             } catch (_: RuntimeException) {
-                _runningRoutes.value = RunningRouteUiState(hasError = true)
+                _runningRoutes.value = RunningRouteUiState(
+                    items = cachedRoutes,
+                    isOffline = !routePostService.hasInternet(context.applicationContext),
+                    hasError = cachedRoutes.isEmpty()
+                )
             }
         }
     }
@@ -129,6 +145,41 @@ class MainViewModel(
                 paceDao.insertRoutePost(
                     RoutePost(
                         ownerEmail = ownerEmail,
+                        note = note.trim(),
+                        distanceKm = distanceKm,
+                        startPoint = startPoint.trim(),
+                        city = city.trim(),
+                        imageUri = savedImageUri
+                    )
+                )
+                _routePostRequestState.value = RoutePostRequestState(isSuccess = true)
+            } catch (_: NoInternetException) {
+                _routePostRequestState.value = RoutePostRequestState(isNoInternet = true)
+            } catch (_: RuntimeException) {
+                _routePostRequestState.value = RoutePostRequestState(hasError = true)
+            }
+        }
+    }
+
+    fun updateRoutePost(
+        context: Context,
+        post: RoutePost,
+        note: String,
+        distanceKm: Double,
+        startPoint: String,
+        city: String,
+        imageUri: Uri?
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _routePostRequestState.value = RoutePostRequestState(isLoading = true)
+
+            try {
+                routePostService.uploadPost(context.applicationContext)
+                val savedImageUri = imageUri?.let {
+                    copyImageToAppStorage(context.applicationContext, it)
+                } ?: post.imageUri
+                paceDao.updateRoutePost(
+                    post.copy(
                         note = note.trim(),
                         distanceKm = distanceKm,
                         startPoint = startPoint.trim(),

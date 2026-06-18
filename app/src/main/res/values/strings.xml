@@ -30,6 +30,7 @@
     <string name="running_route_start_point">Start point: %1$s</string>
     <string name="running_route_city">City: %1$s</string>
     <string name="route_post_form_title">Share your running route</string>
+    <string name="route_post_edit_title">Edit your route post</string>
     <string name="route_post_note_label">Route note</string>
     <string name="route_post_note_placeholder">Write your route story or condition</string>
     <string name="route_post_distance_label">Distance (km)</string>
@@ -40,6 +41,9 @@
     <string name="route_post_city_placeholder">Example: Bandung</string>
     <string name="route_post_choose_image">Choose route photo</string>
     <string name="route_post_submit">Upload route post</string>
+    <string name="route_post_update">Update route post</string>
+    <string name="route_post_edit">Edit</string>
+    <string name="route_post_cancel_edit">Cancel edit</string>
     <string name="route_post_selected_image">Selected route photo</string>
     <string name="route_post_image">Uploaded route photo</string>
     <string name="route_post_image_loading">Loading uploaded photo...</string>

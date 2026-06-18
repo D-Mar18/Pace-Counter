@@ -30,6 +30,7 @@
     <string name="running_route_start_point">Start point: %1$s</string>
     <string name="running_route_city">Kota: %1$s</string>
     <string name="route_post_form_title">Bagikan rute larimu</string>
+    <string name="route_post_edit_title">Ubah postingan rutemu</string>
     <string name="route_post_note_label">Catatan rute</string>
     <string name="route_post_note_placeholder">Tulis cerita atau kondisi rute</string>
     <string name="route_post_distance_label">Jarak lari (km)</string>
@@ -40,6 +41,9 @@
     <string name="route_post_city_placeholder">Contoh: Bandung</string>
     <string name="route_post_choose_image">Pilih foto rute</string>
     <string name="route_post_submit">Upload postingan rute</string>
+    <string name="route_post_update">Update postingan rute</string>
+    <string name="route_post_edit">Ubah</string>
+    <string name="route_post_cancel_edit">Batal ubah</string>
     <string name="route_post_selected_image">Foto rute yang dipilih</string>
     <string name="route_post_image">Foto rute yang diupload</string>
     <string name="route_post_image_loading">Memuat foto upload...</string>

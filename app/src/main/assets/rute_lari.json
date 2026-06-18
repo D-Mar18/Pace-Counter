@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "route_name": "Rute Lari Gambar All Eyes On Rafah 22K Kopo",
+    "distance_km": 22.2,
+    "city": "Bandung",
+    "start_point": "Kopo",
+    "image_url": "https://raw.githubusercontent.com/D-Mar18/foto-rute-lari-/main/Alleyesonrafah.png"
+  },
+  {
+    "id": 2,
+    "route_name": "Rute Lari Gambar Kambing 13.1K Jalan Jawa",
+    "distance_km": 13.1,
+    "city": "Bandung",
+    "start_point": "Lebak Siliwangi",
+    "image_url": "https://raw.githubusercontent.com/D-Mar18/foto-rute-lari-/main/Kambing.png"
+  },
+  {
+    "id": 3,
+    "route_name": "Rute Lari Gambar Naga 29K Kebon Jeruk",
+    "distance_km": 29.0,
+    "city": "Bandung",
+    "start_point": "Jalan Kebon Pisang",
+    "image_url": "https://raw.githubusercontent.com/D-Mar18/foto-rute-lari-/main/Naga.png"
+  },
+  {
+    "id": 4,
+    "route_name": "Rute Lari Gambar Udang 22.3K Kebon Pisang",
+    "distance_km": 22.3,
+    "city": "Bandung",
+    "start_point": "Pungkur",
+    "image_url": "https://raw.githubusercontent.com/D-Mar18/foto-rute-lari-/main/Udang.png"
+  },
+  {
+    "id": 5,
+    "route_name": "Rute Lari Gambar Ultraman 6.7K Jalan Ambon",
+    "distance_km": 6.7,
+    "city": "Bandung",
+    "start_point": "Jalan Progo",
+    "image_url": "https://raw.githubusercontent.com/D-Mar18/foto-rute-lari-/main/Ultramen.png"
+  }
+]
